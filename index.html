@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAGON HACH - تحميل الملف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #DC2626;
+        --primary-light: #EF4444;
+        --primary-dark: #B91C1C;
+        --secondary: #F59E0B;
+        --secondary-light: #FBBF24;
+        --accent: #F97316;
+        --accent-light: #FB923C;
+        --dark: #1C1917;
+        --darker: #0C0A09;
+        --light: #FEF2F2;
+        --gray: #A8A29E;
+        --border-radius: 16px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, var(--darker), #4C1D1D, #1C1917);
+        background-size: 400% 400%;
+        animation: bgMove 15s ease infinite;
+        color: var(--light);
+        text-align: center;
+        min-height: 100vh;
+        padding-bottom: 40px;
+    }
+    
+    @keyframes bgMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    .container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+    
+    .header {
+        margin: 30px auto 40px;
+        padding: 20px;
+        background: rgba(12, 10, 9, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: var(--border-radius);
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        max-width: 500px;
+    }
+    
+    .developer-title {
+        font-size: 28px;
+        color: var(--primary-light);
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+    
+    .dev-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: white;
+        font-size: 18px;
+        padding: 14px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: var(--transition);
+        border: 1px solid rgba(239, 68, 68, 0.5);
+    }
+    
+    .dev-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(220, 38, 38, 0.4); }
+    
+    .title {
+        font-size: 42px;
+        color: var(--secondary-light);
+        text-shadow: 0 0 20px rgba(245, 158, 11, 0.8);
+        margin: 25px 0 30px;
+        font-weight: 800;
+    }
+    
+    .video-container {
+        position: relative;
+        width: 100%;
+        max-width: 700px;
+        height: 0;
+        padding-bottom: 56.25%;
+        margin: 25px auto;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid rgba(239, 68, 68, 0.4);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    
+    .steps-container {
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 30px;
+        background: rgba(12, 10, 9, 0.8);
+        border-radius: var(--border-radius);
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        text-align: right;
+    }
+    
+    .step {
+        padding: 14px 20px;
+        font-size: 18px;
+        opacity: 0.6;
+        margin: 8px 0;
+        background: rgba(27, 27, 27, 0.3);
+        border-radius: 12px;
+        position: relative;
+        padding-left: 50px;
+    }
+    
+    .step::before {
+        content: attr(data-number);
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px; height: 30px;
+        border: 2px solid var(--primary);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+    }
+    
+    .active-step { opacity: 1; color: var(--secondary-light); background: rgba(245, 158, 11, 0.1); border: 1px solid var(--secondary); }
+    
+    .btn {
+        display: none;
+        width: 90%;
+        max-width: 360px;
+        margin: 18px auto;
+        padding: 18px 25px;
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    
+    .btn-subscribe { background: linear-gradient(135deg, #FF0000, #B91C1C); }
+    .btn-like { background: linear-gradient(135deg, var(--secondary), #D97706); }
+    .btn-comment { background: linear-gradient(135deg, #EC4899, #DB2777); }
+    .btn-telegram { background: linear-gradient(135deg, #24A1DE, #1C82B6); }
+    .btn-download { background: linear-gradient(135deg, #059669, #047857); }
+
+    .countdown-container {
+        display: none;
+        margin: 30px auto;
+        padding: 20px;
+        max-width: 400px;
+        background: rgba(249, 115, 22, 0.2);
+        border-radius: 50px;
+        border: 1px solid rgba(249, 115, 22, 0.4);
+    }
+
+    .footer { margin-top: 50px; padding: 30px; color: var(--gray); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="developer-title">DRAGON HACH</div>
+        <a href="https://t.me/karem1041" target="_blank" class="dev-btn">
+            <i class="fab fa-telegram"></i> تواصل مع المطور
+        </a>
+    </div>
+
+    <h1 class="title">اقوى ملف اسكن الامفور الناري مجانا ❤️‍🔥</h1>
+    
+    <div class="video-container">
+        <iframe src="https://youtu.be/XpM2N68qie8" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <div class="steps-container">
+        <h3 style="margin-bottom: 15px; color: var(--primary-light);">خطوات التحميل</h3>
+        <div class="steps">
+            <div class="step active-step" id="step1" data-number="1">الاشتراك في قناة اليوتيوب</div>
+            <div class="step" id="step2" data-number="2">الإعجاب بالفيديو</div>
+            <div class="step" id="step3" data-number="3">إضافة تعليق</div>
+            <div class="step" id="step4" data-number="4">الانضمام لقناة التليجرام</div>
+            <div class="step" id="step5" data-number="5">تحميل الملف</div>
+        </div>
+    </div>
+
+    <a href="https://youtube.com/@karemmohamed-o5m?si=lh-MKsO4k3cyZQkm" target="_blank">
+        <button id="btn1" class="btn btn-subscribe"><i class="fab fa-youtube"></i> اشترك الآن</button>
+    </a>
+    
+    <a href="https://youtu.be/XpM2N68qie8" target="_blank">
+        <button id="btn2" class="btn btn-like"><i class="fas fa-thumbs-up"></i> أعجبني</button>
+    </a>
+    
+    <a href="https://youtu.be/XpM2N68qie8" target="_blank">
+        <button id="btn3" class="btn btn-comment"><i class="fas fa-comment"></i> أضف تعليق</button>
+    </a>
+    
+    <a href="https://t.me/+IYQcZ2T9v8Q3NjE6" target="_blank">
+        <button id="btn4" class="btn btn-telegram"><i class="fab fa-telegram"></i> انضم الآن</button>
+    </a>
+
+    <div id="countdown-container" class="countdown-container">
+        <div id="countdown">سيظهر زر التحميل خلال <span id="timer">10</span> ثواني...</div>
+    </div>
+
+    <a href="https://fobramg.com/a/22289" target="_blank">
+        <button id="btn5" class="btn btn-download"><i class="fas fa-download"></i> تحميل الملف المباشر</button>
+    </a>
+
+    <div class="footer">جميع الحقوق محفوظة © KAREM FILES</div>
+</div>
+
+<script>
+    document.getElementById("btn1").style.display = "block";
+    
+    function showNext(currentBtn, nextBtn, currentStep, nextStep) {
+        document.getElementById(currentBtn).style.display = "none";
+        if (nextBtn) document.getElementById(nextBtn).style.display = "block";
+        document.getElementById(currentStep).classList.remove("active-step");
+        document.getElementById(nextStep).classList.add("active-step");
+    }
+    
+    document.getElementById("btn1").addEventListener("click", () => showNext("btn1", "btn2", "step1", "step2"));
+    document.getElementById("btn2").addEventListener("click", () => showNext("btn2", "btn3", "step2", "step3"));
+    document.getElementById("btn3").addEventListener("click", () => showNext("btn3", "btn4", "step3", "step4"));
+    
+    document.getElementById("btn4").addEventListener("click", () => {
+        document.getElementById("btn4").style.display = "none";
+        document.getElementById("step4").classList.remove("active-step");
+        document.getElementById("step5").classList.add("active-step");
+        document.getElementById("countdown-container").style.display = "block";
+        
+        let timeLeft = 10;
+        const timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById("timer").textContent = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                document.getElementById("countdown-container").style.display = "none";
+                document.getElementById("btn5").style.display = "block";
+            }
+        }, 1000);
+    });
+</script>
+</body>
+</html>
